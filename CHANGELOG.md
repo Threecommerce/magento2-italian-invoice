@@ -5,6 +5,12 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.1.2] - 2026-11-30
+### Corretto
+- Hyvä: la rubrica (Aggiungi/Modifica indirizzo) andava in errore con "Call to a member function getRegionJson() on null". Il layout `customer_address_form.xml` sostituiva il template del tema con quello Luma del modulo, che su Hyvä non ha l'argomento `region_provider` e usa RequireJS. Il nuovo `hyva_customer_address_form.xml` rimette il template del tema e toglie lo script di validazione Luma.
+- Hyvä: la registrazione usava il template Luma del modulo (`form/register.phtml`): errore JS "require is not defined", nessuna validazione del form, stile Luma; con i campi indirizzo attivi andava in errore come la rubrica. Il nuovo `hyva_customer_account_create.xml` rimette il template del tema.
+- Su Hyvä i campi fattura restano quindi nel checkout (One Step Checkout Magewire), non in registrazione e rubrica. Luma e Breeze non cambiano.
+
 ## [1.1.1] - 2026-10-30
 ### Modificato
 - Template Hyvä dei campi fattura: nessuna espressione Alpine inline (`{ req: false, biz: '0' }`, `biz === '1'`, `$event.target…`), ma il componente `tcInvoiceFields` registrato con `Alpine.data`. Funziona con la build CSP di Alpine (tema `Hyva/default-csp`). Nessun cambio di comportamento.
