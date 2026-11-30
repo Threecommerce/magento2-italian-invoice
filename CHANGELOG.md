@@ -5,6 +5,10 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.1.3] - 2026-11-30
+### Corretto
+- Hyvä checkout: il componente Alpine `tcInvoiceFields` dei campi "Richiedi fattura" era registrato con uno `<script>` inline nel template, bloccato da una Content-Security-Policy senza `unsafe-inline` (i campi non si aprivano). Ora è in `js/hyva/invoice-fields.js`, caricato nel `<head>` dal layout `hyva_onestepcheckout_index_index.xml`. Nessun cambio di comportamento.
+
 ## [1.1.2] - 2026-11-30
 ### Corretto
 - Hyvä: la rubrica (Aggiungi/Modifica indirizzo) andava in errore con "Call to a member function getRegionJson() on null". Il layout `customer_address_form.xml` sostituiva il template del tema con quello Luma del modulo, che su Hyvä non ha l'argomento `region_provider` e usa RequireJS. Il nuovo `hyva_customer_address_form.xml` rimette il template del tema e toglie lo script di validazione Luma.
