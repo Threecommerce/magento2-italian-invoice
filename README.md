@@ -4,7 +4,7 @@
 
 ![Billing section of the checkout with the invoice request fields](images/italian-invoice-checkout-fields.png)
 
-**Compatibility:** Magento Open Source / Adobe Commerce 2.4.4+ · Mage-OS 3.x · PHP 8.1 – 8.5 · Checkout: Luma, Breeze and Hyvä (with the Threecommerce one-step checkout)
+**Compatibility:** Magento Open Source / Adobe Commerce 2.4.4+ · Mage-OS 3.x · PHP 8.1 – 8.5 · Checkout: Luma, Breeze and Hyvä (with the Threecommerce one-step checkout), Loki Checkout
 **License:** commercial · coming soon
 
 ## Features

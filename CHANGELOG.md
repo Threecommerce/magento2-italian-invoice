@@ -5,6 +5,10 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.2.0] - 2026-12-04
+### Aggiunto
+- Supporto a **Loki Checkout** (Hyvä e Luma), senza moduli aggiuntivi: sezione "Dati per la fattura" nello step di pagamento con "Richiesta fattura", "Sono un'azienda o un libero professionista", Codice Fiscale, PEC e Codice destinatario SDI (PEC e SDI solo per aziende/professionisti). I campi sono componenti Loki (`etc/loki_components.xml`) salvati sull'indirizzo di fatturazione del quote e copiati anche sulla spedizione (`Observer/Loki/SyncInvoiceFieldsToShipping`), così restano anche con "fatturazione = spedizione". La validazione è quella lato server già esistente: con dati non validi l'ordine viene rifiutato con il messaggio del modulo. Solo layout, template, JS e un observer su un evento di Loki: nessuna classe PHP dipende da Loki.
+
 ## [1.1.4] - 2026-12-02
 ### Modificato
 - Hyvä checkout: `js/hyva/invoice-fields.js` è caricato con `defer`, così non blocca più il rendering della pagina. Il componente si registra comunque su `alpine:init`, prima che parta Alpine.
