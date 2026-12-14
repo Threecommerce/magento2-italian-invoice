@@ -5,6 +5,13 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.2.1] - 2026-12-14
+### Aggiunto
+- Test unitari del modulo (`Test/Unit`, 61 test) e workflow GitHub Actions "Test" su PHP 8.1 e 8.4. Coprono la validazione dei dati fattura (Codice Fiscale con omocodia, Partita IVA, SDI, PEC, clienti esteri, azienda o privato) e la normalizzazione sull'indirizzo, i controlli nel checkout da cliente loggato e ospite e prima della creazione dell'ordine, la copia dei dati sull'ordine e sulla spedizione (Loki Checkout), il layout del checkout Luma, la visibilità della Partita IVA, i campi nel form indirizzo e la schema patch. La build su repo.threecommerce.it parte solo se i test passano.
+
+### Modificato
+- Le dipendenze Magento per i test (dal mirror Mage-OS) sono solo in `require-dev`; `Test`, `phpunit.xml.dist` e `.github` sono esclusi dal pacchetto. Nessun cambiamento al codice del modulo.
+
 ## [1.2.0] - 2026-12-04
 ### Aggiunto
 - Supporto a **Loki Checkout** (Hyvä e Luma), senza moduli aggiuntivi: sezione "Dati per la fattura" nello step di pagamento con "Richiesta fattura", "Sono un'azienda o un libero professionista", Codice Fiscale, PEC e Codice destinatario SDI (PEC e SDI solo per aziende/professionisti). I campi sono componenti Loki (`etc/loki_components.xml`) salvati sull'indirizzo di fatturazione del quote e copiati anche sulla spedizione (`Observer/Loki/SyncInvoiceFieldsToShipping`), così restano anche con "fatturazione = spedizione". La validazione è quella lato server già esistente: con dati non validi l'ordine viene rifiutato con il messaggio del modulo. Solo layout, template, JS e un observer su un evento di Loki: nessuna classe PHP dipende da Loki.
